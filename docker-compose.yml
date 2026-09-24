@@ -1,0 +1,20 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: taski
+      POSTGRES_PASSWORD: taski
+      POSTGRES_DB: taski
+    ports:
+      - "5432:5432"
+    volumes:
+      - taski-postgres:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U taski -d taski"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  taski-postgres:
